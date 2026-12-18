@@ -1,21 +1,10 @@
 import locale
-import sys
-
-try:
-    reload(sys)
-except NameError:  # Python 3
-    pass
 
 
 def main():
     encoding = locale.getdefaultlocale()[1]
     if not encoding:
         return False
-
-    try:
-        sys.setdefaultencoding(encoding)
-    except AttributeError:  # Python 3
-        pass
 
     textmap = {
         "cp936": "\u4e2d\u6587",
